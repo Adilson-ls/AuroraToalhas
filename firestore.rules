@@ -1,0 +1,80 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: inventory
+    // Document ID: current
+    // Fields:
+    //   - cleanStock: number (required)
+    //   - cleanGym: number (required)
+    //   - dirty: number (required)
+    //   - atLaundry: number (required)
+    //   - total: number (required)
+    //
+    // Collection: transactions
+    // Document ID: auto-generated
+    // Fields:
+    //   - type: string (required, enum)
+    //   - amount: number (required, positive)
+    //   - date: string (required, ISO 8601)
+    //   - note: string (required)
+    //   - userEmail: string (required)
+    //   - userName: string (optional)
+    //
+    // ===============================================================
+
+    // Helper Functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() &&
+        (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin' ||
+          (request.auth.token.email == "AdilsonL677@gmail.com" && request.auth.token.email_verified == true));
+    }
+
+    function isValidInventory(data) {
+      return data.cleanStock is int && data.cleanStock >= 0 &&
+             data.cleanGym is int && data.cleanGym >= 0 &&
+             data.dirty is int && data.dirty >= 0 &&
+             data.atLaundry is int && data.atLaundry >= 0 &&
+             data.total is int && data.total >= 0;
+    }
+
+    function isValidTransaction(data) {
+      return data.type in ['move_to_gym', 'use', 'send', 'receive', 'add_new', 'remove_old'] &&
+             data.amount is int && data.amount > 0 &&
+             data.date is string &&
+             data.note is string && data.note.size() < 500 &&
+             data.userEmail == request.auth.token.email;
+    }
+
+    // Rules
+    
+    match /inventory/current {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated() && isValidInventory(request.resource.data);
+    }
+
+    match /transactions/{txId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && isValidTransaction(request.resource.data);
+      allow update, delete: if isAdmin();
+    }
+
+    match /users/{userId} {
+      allow read: if isAuthenticated() && (request.auth.uid == userId || isAdmin());
+      allow write: if isAdmin();
+    }
+
+    // Default deny
+    match /{path=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "entities": {
+    "Inventory": {
+      "title": "Inventory",
+      "description": "Current towel inventory counts",
+      "type": "object",
+      "properties": {
+        "cleanStock": { "type": "integer", "description": "Towel count in the main clean stock" },
+        "cleanGym": { "type": "integer", "description": "Towel count in the gym" },
+        "dirty": { "type": "integer", "description": "Towel count currently dirty" },
+        "atLaundry": { "type": "integer", "description": "Towel count currently at the laundry" },
+        "total": { "type": "integer", "description": "Total towel count in the system" }
+      },
+      "required": ["cleanStock", "cleanGym", "dirty", "atLaundry", "total"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Log of towel movements",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["move_to_gym", "use", "send", "receive", "add_new", "remove_old"] },
+        "amount": { "type": "integer" },
+        "date": { "type": "string", "format": "date-time" },
+        "note": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "userName": { "type": "string" }
+      },
+      "required": ["type", "amount", "date", "note", "userEmail"]
+    }
+  },
+  "firestore": {
+    "/inventory/current": {
+      "schema": "Inventory",
+      "description": "The current inventory status"
+    },
+    "/transactions": {
+      "schema": "Transaction",
+      "description": "Collection of all towel movements"
+    }
+  }
+}
