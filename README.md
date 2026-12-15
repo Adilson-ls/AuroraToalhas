@@ -1,20 +1,46 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# AuroraToalhas
 
-# Run and deploy your AI Studio app
+Controle de toalhas para condomínio, criado a partir de uma necessidade real da operação.
 
-This contains everything you need to run your app locally.
+## O problema
 
-View your app in AI Studio: https://ai.studio/apps/13041c36-40b6-48cd-b4a9-2c8d7807e147
+Na rotina de um condomínio, o controle de toalhas feito de forma manual é fácil de perder: fica difícil saber o que saiu, o que voltou e onde está cada item. Este projeto nasceu dessa necessidade prática da operação, para organizar esse controle em uma aplicação web simples, em vez de depender de anotações soltas.
 
-## Run Locally
+## O que o projeto faz
 
-**Prerequisites:**  Node.js
+Aplicação web de controle de toalhas para condomínio, com dados persistidos no Firebase/Firestore (o repositório inclui `firebase-applet-config.json` e `firestore.rules`).
 
+## Stack
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+- React 19 + TypeScript
+- Vite 6
+- Tailwind CSS 4
+- Firebase / Firestore
+- lucide-react (ícones) e motion (animações)
+
+## Como rodar localmente
+
+Pré-requisito: Node.js.
+
+```bash
+npm install
+npm run dev
+```
+
+O servidor de desenvolvimento sobe com Vite na porta 3000 (`vite --port=3000 --host=0.0.0.0`).
+
+Outros comandos do `package.json`:
+
+```bash
+npm run build    # build de produção
+npm run preview  # pré-visualizar o build
+npm run lint     # checagem de tipos (tsc --noEmit)
+```
+
+Variáveis de ambiente: veja o arquivo `.env.example` do repositório.
+
+## Contexto do autor
+
+Projeto de Adilson de Lima Santos, profissional de Suporte de TI N1/N2 / Service Desk que automatiza rotinas com Python, PowerShell e Bash e também desenvolve aplicações web para problemas reais da operação.
+
+Perfil: https://github.com/Adilson-ls
